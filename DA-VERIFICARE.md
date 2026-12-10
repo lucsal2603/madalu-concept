@@ -18,3 +18,11 @@ Concept di restyling di Luca Salvemini. Testi e foto vengono dal sito attuale ma
 - **La citazione «Ogni forma è un pezzo unico, irripetibile.»** viene dalla pagina "Il latte" del sito attuale. Va bene firmarla "Azienda Agricola Madalu"?
 - **Disegno al tratto nel footer** (montagna e bidone del latte): è un segnaposto. Nel riferimento al suo posto c'è l'emblema dell'hotel, quindi qui ne servirebbe uno di Madalu.
 - **Punto vendita di Staffa**: verificare gli orari e se è aperto tutto l'anno.
+
+## Versione 3 (stile Cantine Bertani)
+
+- Contatore del preloader 0→999 e scritta "dal 999" nella barra laterale: si appoggiano alla data dei primi documenti su Pedriola. Confermare che l'azienda voglia usarla come "anno di fondazione" simbolico.
+- Altitudine "2050 metri" dell'Alpe Pedriola: verificare il dato esatto.
+- Indicatori circolari "latte crudo" e "da panna" nella lista prodotti: confermare quali prodotti sono a latte crudo e quali derivano dalla panna.
+- Scheda prodotto "9 Yogurt Mix, 18,00 €": prezzo preso dal sito attuale, da riconfermare.
+- Stemma inciso accanto a "Rendena e Pezzata Rossa": è un segnaposto disegnato per la bozza, non un marchio dell'azienda.
