@@ -390,6 +390,21 @@ function init(){
     .from(I,{scale:0,duration:1.3,stagger:.07,ease:'expo.out'},3.05)
     .from('.nav li',{opacity:0,y:-10,duration:.8,stagger:.05,ease:'expo.out'},3.1);
 
+  /* LUOGHI: quando il vasetto passa, le righe vicine si aprono e gli lasciano spazio,
+     di più quella che attraversa e via via meno quelle sopra e sotto (come la "&" di Bennett & Clive) */
+  const clRows=$$('.cl li').map(li=>{const [l,r]=$$('.c',li);return {li,l,r,g:0,sl:gsap.quickSetter(l,'x','px'),sr:gsap.quickSetter(r,'x','px')}});
+  gsap.ticker.add(()=>{
+    const jr=bC.getBoundingClientRect(),cy=jr.top+jr.height/2,open=(jr.width*.72+innerWidth*.008)*(J1.k||0);
+    for(const o of clRows){
+      const rr=o.li.getBoundingClientRect();
+      if(rr.bottom<-200||rr.top>innerHeight+200){if(o.g){o.g=0;o.sl(0);o.sr(0)}continue}
+      const d=(rr.top+rr.height/2-cy)/(rr.height*1.45),target=open*Math.exp(-d*d);
+      o.g+=(target-o.g)*.16;
+      if(Math.abs(o.g)<.05&&target===0)o.g=0;
+      o.sl(-o.g);o.sr(o.g);
+    }
+  });
+
   /* in fondo la firma piccola scende via e il vasetto passa nella scritta gigante del footer */
   ScrollTrigger.create({trigger:'.ft-big',start:'top 92%',
     onEnter:()=>{gsap.to('.brand b',{yPercent:110,duration:.6,stagger:.04,ease:'expo.in',overwrite:true});gsap.to(J1,{k:0,duration:.6,ease:'expo.in',overwrite:true});gsap.fromTo(J2,{k:0,spinOff:-Math.PI*2,sway:0},{k:1,spinOff:0,sway:1,duration:1.6,delay:.25,ease:'expo.out',overwrite:true})},
