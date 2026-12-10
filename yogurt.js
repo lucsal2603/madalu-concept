@@ -241,11 +241,13 @@ const yog = {
 };
 
 /* ---------- loop ---------- */
-let vel = 0, lastY = scrollY, t0 = performance.now();
+let vel = 0, lastY = scrollY, t0 = performance.now(), scrollRot = scrollY * 0.0055;
 function frame(now) {
   const t = (now - t0) / 1000;
   const dy = scrollY - lastY; lastY = scrollY;
   vel += (THREE.MathUtils.clamp(dy, -80, 80) - vel) * 0.08;
+  /* il vasetto gira su se stesso seguendo lo scroll: un giro ogni ~1100 px, con un po' d'inerzia */
+  scrollRot += (scrollY * 0.0055 - scrollRot) * 0.12;
   const W = innerWidth, H = innerHeight;
   for (const j of jars) {
     if (!j.slot) continue;
@@ -258,7 +260,7 @@ function frame(now) {
     j.root.position.set(r.left + r.width / 2 - W / 2, -(r.top + r.height / 2 - H / 2), 0);
     j.tilt.rotation.x = 0.32 + j.lid * 0.12;
     j.tilt.rotation.z = vel * 0.004;
-    j.spin.rotation.y = j.spinOff + Math.sin(t * 0.55) * 0.42 * j.sway;
+    j.spin.rotation.y = j.spinOff + scrollRot * j.sway + Math.sin(t * 0.55) * 0.12 * j.sway;
     j.hinge.rotation.x = -2.05 * j.lid;
     j.hinge.position.y = 0.958 + 0.06 * Math.sin(Math.PI * Math.min(j.lid, 1));
   }
