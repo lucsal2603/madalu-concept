@@ -39,6 +39,15 @@ a:hover .rl i{transform:translateY(-50%)}
 .brand{position:fixed;left:.4vw;right:.4vw;top:50%;transform:translateY(-50%);z-index:800;display:flex;justify-content:space-between;color:#fff;pointer-events:none;font-size:1.46vw;line-height:1;letter-spacing:-.06em;text-transform:uppercase}
 .brand span{display:block;overflow:hidden}
 .brand b{display:block;font-weight:700}
+.brand .bp{display:block}
+.brand .bC{position:absolute;left:50%;top:50%;width:1.9em;height:2.2em;margin:-1.1em 0 0 -.95em;overflow:visible}
+.yog-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:850}
+/* schermata d'ingresso: la firma gigante a tutta larghezza */
+.pre{position:fixed;inset:0;z-index:790;background:var(--bg)}
+.pre-line{position:absolute;left:.4vw;top:50%;display:flex;align-items:center;gap:.28em;white-space:nowrap;visibility:hidden;font-weight:700;line-height:1;letter-spacing:-.06em;text-transform:uppercase;font-size:100px}
+.pre-line span{display:block}
+.pre-line .pl-C{width:1.9em;height:2.2em;margin:0 -.1em}
+.fslot{display:inline-block;width:.8em;height:.8em;vertical-align:.04em}
 
 .badge{position:fixed;left:.6vw;bottom:.6vw;z-index:950;background:var(--ink);color:#fff;font:500 11px/1 Inter,sans-serif;padding:7px 10px;border-radius:20px}
 
@@ -110,6 +119,7 @@ a:hover .rl i{transform:translateY(-50%)}
   .mnav li:nth-child(2) a{transition-delay:.05s}.mnav li:nth-child(3) a{transition-delay:.1s}.mnav li:nth-child(4) a{transition-delay:.15s}.mnav li:nth-child(5) a{transition-delay:.2s}
   .mnav p{margin-top:10vw;font-size:4vw;letter-spacing:-.04em;line-height:1.3}
   .brand{font-size:3.6vw}
+  .brand .bC{width:2.2em;height:2.4em;margin:-1.2em 0 0 -1.1em}
   .inact{top:calc(50vh + 3vw)}
   .ab-t{font-size:19vw}
   .ab-c{margin-left:42vw;width:54vw}
@@ -151,7 +161,8 @@ a:hover .rl i{transform:translateY(-50%)}
   <p>Frazione Molini 10, Calasca-Castiglione<br>info@madalu.net</p>
 </div>
 
-<div class="brand" aria-hidden="true"><span><b>Madalu</b></span><span><b>&amp;</b></span><span><b>Monte Rosa</b></span></div>
+<div class="pre" aria-hidden="true"><div class="pre-line"><span class="pl-L">Madalu</span><span class="pl-C"></span><span class="pl-R">Monte Rosa</span></div></div>
+<div class="brand" aria-hidden="true"><span class="bp bL"><b>Madalu</b></span><span class="bp bC"></span><span class="bp bR"><b>Monte Rosa</b></span></div>
 
 <main>
 <section class="hero" id="top">
@@ -234,9 +245,11 @@ a:hover .rl i{transform:translateY(-50%)}
     <div><u><a href="https://www.madalu.net/10-prodotti" target="_blank" rel="noopener">Shop online</a></u><br><u><a href="https://www.madalu.net/contatti" target="_blank" rel="noopener">Contatti</a></u></div>
     <div>Proposta di restyling<br>di Luca Salvemini</div>
   </div>
-  <div class="ft-big"><span id="ftbig">Madalu &amp; Monte Rosa</span></div>
+  <div class="ft-big"><span id="ftbig" aria-label="Madalu, Monte Rosa">Madalu <span class="fslot"></span> Monte Rosa</span></div>
 </footer>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="yogurt.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
@@ -346,19 +359,47 @@ function init(){
     lenis.scrollTo(st?st.start+1:t,{duration:1.6});
   }));
 
-  /* INGRESSO: il primo video si assesta, i nomi crescono */
+  /* INGRESSO, come il loro: la firma gigante a tutta larghezza, il vasetto al posto della "&"
+     apre il coperchio, le scritte si separano e scendono alla riga sottile, il coperchio si richiude */
+  const Y=window.YOG,bC=$('.brand .bC');
+  const J1=Y?Y.add(bC,.9):{k:0,lid:0,spinOff:0,sway:0}, J2=Y?Y.add($('.fslot'),.94):{k:0,lid:0,spinOff:0,sway:0};
+  const parts=$$('.brand .bp'),pl=$('.pre-line'),pre=$('.pre');
+  function flip(){
+    gsap.set(parts,{clearProps:'transform'});
+    const small=parts.map(e=>e.getBoundingClientRect());
+    pl.style.fontSize='100px';
+    pl.style.fontSize=(100*(innerWidth-pl.getBoundingClientRect().left*2)/pl.scrollWidth)+'px';
+    const big=[$('.pl-L'),$('.pl-C'),$('.pl-R')].map(e=>e.getBoundingClientRect());
+    parts.forEach((e,i)=>gsap.set(e,{transformOrigin:'0 0',x:big[i].left-small[i].left,y:big[i].top-small[i].top,scale:big[i].height/small[i].height}));
+  }
+  flip();
+  gsap.set('.brand b',{color:'#0B1F14'});
   lenis.stop();
-  gsap.timeline({onComplete:()=>lenis.start()})
-    .from($('img,video',F[0]),{scale:1.3,duration:2.4,ease:'expo.out'},0)
-    .from(T[0],{scale:0,duration:1.3,ease:'expo.out'},.25)
-    .from(I,{scale:0,duration:1.3,stagger:.07,ease:'expo.out'},.35)
-    .from('.brand b',{yPercent:110,duration:1,stagger:.08,ease:'expo.out'},.6)
-    .from('.nav li',{opacity:0,y:-10,duration:.8,stagger:.05,ease:'expo.out'},.6);
+  const media0=$('img,video',F[0]);
+  gsap.timeline({onComplete:()=>{lenis.start();pre.remove()}})
+    .from('.brand b',{yPercent:110,duration:.8,stagger:.07,ease:'expo.out'},.2)
+    .fromTo(J1,{k:0,spinOff:-Math.PI*2},{k:1,spinOff:0,duration:1.6,ease:'expo.out'},.25)
+    .to(J1,{lid:1,duration:.9,ease:'power3.inOut'},1.35)
+    .to(parts,{x:0,y:0,scale:1,duration:1.5,ease:'expo.inOut'},1.75)
+    .to('.brand b',{color:'#fff',duration:.7,ease:'none'},2.45)
+    .to(pre,{opacity:0,duration:1,ease:'power2.out'},2.45)
+    .fromTo(media0,{filter:'blur(26px)',scale:1.35},{filter:'blur(0px)',scale:1,duration:2.2,ease:'expo.out',clearProps:'filter'},2.45)
+    .to(J1,{lid:0,duration:.85,ease:'back.out(1.7)'},3.05)
+    .to(J1,{sway:1,duration:2,ease:'sine.inOut'},3.5)
+    .from(T[0],{scale:0,duration:1.3,ease:'expo.out'},2.95)
+    .from(I,{scale:0,duration:1.3,stagger:.07,ease:'expo.out'},3.05)
+    .from('.nav li',{opacity:0,y:-10,duration:.8,stagger:.05,ease:'expo.out'},3.1);
+
+  /* in fondo la firma piccola scende via e il vasetto passa nella scritta gigante del footer */
+  ScrollTrigger.create({trigger:'.ft-big',start:'top 92%',
+    onEnter:()=>{gsap.to('.brand b',{yPercent:110,duration:.6,stagger:.04,ease:'expo.in',overwrite:true});gsap.to(J1,{k:0,duration:.6,ease:'expo.in',overwrite:true});gsap.fromTo(J2,{k:0,spinOff:-Math.PI*2,sway:0},{k:1,spinOff:0,sway:1,duration:1.6,delay:.25,ease:'expo.out',overwrite:true})},
+    onLeaveBack:()=>{gsap.to('.brand b',{yPercent:0,duration:.8,stagger:.04,ease:'expo.out',overwrite:true});gsap.to(J1,{k:1,duration:.9,ease:'expo.out',overwrite:true});gsap.to(J2,{k:0,duration:.5,ease:'expo.in',overwrite:true})}});
   playAround(0);
 }
 
 let started=false;
-Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(()=>{if(started)return;started=true;init();ScrollTrigger.refresh()});
+const yogReady=new Promise(r=>{if(window.YOG)r();else addEventListener('yog-ready',r,{once:true})});
+Promise.race([Promise.all([document.fonts.ready,yogReady]),new Promise(r=>setTimeout(r,5000))]).then(()=>{if(started)return;started=true;init();ScrollTrigger.refresh()});
 let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fitBig();ScrollTrigger.refresh()}});
 </script>
 </body>

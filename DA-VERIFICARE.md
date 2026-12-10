@@ -38,3 +38,7 @@ Le note delle versioni precedenti restano valide solo dove i dati ricompaiono.
 - **Lista "Cosa facciamo"**: "Spedizioni in Italia" e "Punto vendita a Staffa" vanno confermati. I link di Formaggi e Box regalo portano a pagine che oggi danno 404.
 - **Elenco dei luoghi**: Alpe Giocola, Frazione Molini e Staffa vanno confermati come luoghi da mostrare.
 - **Video**: il sito usa tre spezzoni del video di Pedriola. Con altri video veri (caseificio, mungitura, alpeggio) l'hero renderebbe molto di più, come nel riferimento.
+
+### Vasetto 3D (al posto della "&")
+- **Etichetta**: ricostruita dalle foto dei vasetti "Yogurt al Mirtillo". La riga "Latte intero di montagna" è letta a fatica dalla foto e va confermata. Il timbro "28 DIC 2026" è una data di esempio.
+- **Box "Seguici su facebook"**: ricopiato com'è sull'etichetta vera. Se c'è una nuova etichetta (con logo o QR) conviene usare quella.
