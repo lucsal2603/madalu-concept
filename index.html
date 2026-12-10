@@ -358,7 +358,20 @@ function init(){
   /* INGRESSO, come il loro: la firma gigante a tutta larghezza, il vasetto al posto della "&"
      apre il coperchio, le scritte si separano e scendono alla riga sottile, il coperchio si richiude */
   const Y=window.YOG,bC=$('.brand .bC');
-  const J1=Y?Y.add(bC,.9):{k:0,lid:0,spinOff:0,sway:0}, J2=Y?Y.add($('.fslot'),.94):{k:0,lid:0,spinOff:0,sway:0};
+  const J1=Y?Y.add(bC,.9):{k:0,lid:0,spinOff:0,sway:0,back:0}, J2=Y?Y.add($('.fslot'),.94):{k:0,lid:0,spinOff:0,sway:0,back:0};
+  /* il vasetto della riga centrale si vede solo dopo l'hero e prima del footer:
+     arriva da dietro (dalla profondità) girando, se ne va arretrando */
+  let introDone=false,pastHero=false,atFooter=false,jarOn=false;
+  function jarState(){
+    if(!introDone)return;
+    const on=pastHero&&!atFooter;
+    if(on===jarOn)return; jarOn=on;
+    if(on){
+      if(J1.k<.03)gsap.set(J1,{back:1,spinOff:-Math.PI*1.6,lid:0,sway:0});
+      gsap.to(J1,{k:1,back:0,spinOff:0,sway:1,duration:1.5,ease:'expo.out',overwrite:true});
+    }else gsap.to(J1,{k:0,back:1,duration:.7,ease:'power3.in',overwrite:true});
+  }
+  ScrollTrigger.create({trigger:'.about',start:'top 80%',end:'max',onToggle:st=>{pastHero=st.isActive;jarState()}});
   const parts=$$('.brand .bp'),pl=$('.pre-line'),pre=$('.pre');
   function flip(){
     gsap.set(parts,{clearProps:'transform'});
@@ -372,7 +385,7 @@ function init(){
   gsap.set('.brand b',{color:'#0B1F14'});
   lenis.stop();
   const media0=$('img,video',F[0]);
-  gsap.timeline({onComplete:()=>{lenis.start();pre.remove()}})
+  gsap.timeline({onComplete:()=>{lenis.start();pre.remove();introDone=true;jarState()}})
     .from('.brand b',{yPercent:110,duration:.8,stagger:.07,ease:'expo.out'},.2)
     .fromTo(J1,{k:0,spinOff:-Math.PI*2},{k:1,spinOff:0,duration:1.6,ease:'expo.out'},.25)
     .to(J1,{lid:1,duration:.9,ease:'power3.inOut'},1.35)
@@ -380,8 +393,8 @@ function init(){
     .to('.brand b',{color:'#fff',duration:.7,ease:'none'},2.45)
     .to(pre,{opacity:0,duration:1,ease:'power2.out'},2.45)
     .fromTo(media0,{filter:'blur(26px)',scale:1.35},{filter:'blur(0px)',scale:1,duration:2.2,ease:'expo.out',clearProps:'filter'},2.45)
-    .to(J1,{lid:0,duration:.85,ease:'back.out(1.7)'},3.05)
-    .to(J1,{sway:1,duration:2,ease:'sine.inOut'},3.5)
+    .to(J1,{lid:0,duration:.6,ease:'power2.inOut'},2.2)
+    .to(J1,{back:1,k:0,spinOff:Math.PI*.8,duration:1.15,ease:'power3.in'},2.5)
     .from(T[0],{scale:0,duration:1.3,ease:'expo.out'},2.95)
     .from(I,{scale:0,duration:1.3,stagger:.07,ease:'expo.out'},3.05)
     .from('.nav li',{opacity:0,y:-10,duration:.8,stagger:.05,ease:'expo.out'},3.1);
@@ -406,8 +419,8 @@ function init(){
 
   /* in fondo la firma piccola scende via e il vasetto passa nella scritta gigante del footer */
   ScrollTrigger.create({trigger:'.ft-big',start:'top 92%',
-    onEnter:()=>{gsap.to('.brand b',{yPercent:110,duration:.6,stagger:.04,ease:'expo.in',overwrite:true});gsap.to(J1,{k:0,duration:.6,ease:'expo.in',overwrite:true});gsap.fromTo(J2,{k:0,spinOff:-Math.PI*2,sway:0},{k:1,spinOff:0,sway:1,duration:1.6,delay:.25,ease:'expo.out',overwrite:true})},
-    onLeaveBack:()=>{gsap.to('.brand b',{yPercent:0,duration:.8,stagger:.04,ease:'expo.out',overwrite:true});gsap.to(J1,{k:1,duration:.9,ease:'expo.out',overwrite:true});gsap.to(J2,{k:0,duration:.5,ease:'expo.in',overwrite:true})}});
+    onEnter:()=>{gsap.to('.brand b',{yPercent:110,duration:.6,stagger:.04,ease:'expo.in',overwrite:true});atFooter=true;jarState();gsap.fromTo(J2,{k:0,spinOff:-Math.PI*2,sway:0},{k:1,spinOff:0,sway:1,duration:1.6,delay:.25,ease:'expo.out',overwrite:true})},
+    onLeaveBack:()=>{gsap.to('.brand b',{yPercent:0,duration:.8,stagger:.04,ease:'expo.out',overwrite:true});atFooter=false;jarState();gsap.to(J2,{k:0,duration:.5,ease:'expo.in',overwrite:true})}});
   playAround(0);
 }
 

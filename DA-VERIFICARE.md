@@ -42,3 +42,6 @@ Le note delle versioni precedenti restano valide solo dove i dati ricompaiono.
 ### Vasetto 3D (al posto della "&")
 - **Etichetta**: ricostruita dalle foto dei vasetti "Yogurt al Mirtillo". La riga "Latte intero di montagna" è letta a fatica dalla foto e va confermata. Il timbro "28 DIC 2026" è una data di esempio.
 - **Box "Seguici su facebook"**: ricopiato com'è sull'etichetta vera. Se c'è una nuova etichetta (con logo o QR) conviene usare quella.
+
+## Vasetto 3D, interno
+- Nello yogurt al mirtillo 3D ho messo venature di purea e alcuni mirtilli interi in superficie. Chiedere al cliente se il loro yogurt ha frutti interi o solo purea, e il colore reale una volta aperto (foto del vasetto aperto).
