@@ -26,3 +26,15 @@ Concept di restyling di Luca Salvemini. Testi e foto vengono dal sito attuale ma
 - Indicatori circolari "latte crudo" e "da panna" nella lista prodotti: confermare quali prodotti sono a latte crudo e quali derivano dalla panna.
 - Scheda prodotto "9 Yogurt Mix, 18,00 €": prezzo preso dal sito attuale, da riconfermare.
 - Stemma inciso accanto a "Rendena e Pezzata Rossa": è un segnaposto disegnato per la bozza, non un marchio dell'azienda.
+
+## Versione 4 (copia di Bennett & Clive, attuale)
+
+Le note delle versioni precedenti restano valide solo dove i dati ricompaiono.
+
+- **Razze nelle foto dell'hero**: la vacca scura del video è indicata come Rendena e quella rossa e bianca (alp-4) come Pezzata Rossa. Confermare l'abbinamento.
+- **"Tre fratelli, una stalla in Valle Anzasca. Latte crudo, lavorato da noi. L'opposto dell'industria."**: testo scritto per la bozza, da far approvare.
+- **"Dal pascolo alla tavola."**: titolo del manifesto, da far approvare.
+- **Firma "Madalu & Monte Rosa"** (al centro dello schermo e nel footer): ricalca la riga "Bennett & Clive" del riferimento. Va bene usarla?
+- **Lista "Cosa facciamo"**: "Spedizioni in Italia" e "Punto vendita a Staffa" vanno confermati. I link di Formaggi e Box regalo portano a pagine che oggi danno 404.
+- **Elenco dei luoghi**: Alpe Giocola, Frazione Molini e Staffa vanno confermati come luoghi da mostrare.
+- **Video**: il sito usa tre spezzoni del video di Pedriola. Con altri video veri (caseificio, mungitura, alpeggio) l'hero renderebbe molto di più, come nel riferimento.

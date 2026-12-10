@@ -4,411 +4,362 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Madalu, concept di restyling</title>
-<meta name="claude:search" content="Concept di restyling del sito di un'azienda agricola di montagna in Valle Anzasca, sotto il Monte Rosa. Sito che scorre in orizzontale come un racconto: video a tutto schermo che si restringe, pannelli crema e nocciola, schede incorniciate come etichette, elenco prodotti, cursore ad anello. Ispirato a un sito di cantina premiato.">
+<meta name="description" content="Azienda Agricola Madalu, latte crudo e formaggi della Valle Anzasca. Concept di restyling di Luca Salvemini.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: racconto da cantina storica (riferimento: Cantine Bertani, Awwwards SOTD 2021), parole di Madalu.
-   IDEA: la home è un viaggio orizzontale dalla valle all'alpe, come il riferimento.
-   PICTURE: il video vero dell'Alpe Pedriola che si restringe e lascia entrare i pannelli.
-   COLOUR and TYPE: crema, nocciola fieno, verde Madalu come unico accento, nero; Inter Tight bold + Instrument Serif.
-   LAYOUT: barra laterale fissa, pannelli a tutta altezza, schede incorniciate come etichette, pulsanti a cerchio. */
-:root{--cr:#FCF6EA;--tan:#B5957B;--g:#0A9A44;--gd:#07803A;--k:#111;--side:34px;--eo:cubic-bezier(.23,1,.32,1);color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--cr);color:var(--k);font:400 19px/1.35 "Instrument Serif",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
+:root{--bg:#F7F3EA;--ink:#0B1F14;--g:#059941;--ease:cubic-bezier(.32,.94,.6,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-.b{font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.01em}
-.h{font:700 clamp(36px,3.7vw,56px)/1.06 "Inter Tight",Helvetica,sans-serif;letter-spacing:-.02em;margin:0}
-.s{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
-.sm{font:600 12px/1.3 "Inter Tight",sans-serif;letter-spacing:0}
-:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+ul{list-style:none}
+img,video{display:block}
+::selection{background:var(--g);color:#fff}
+.lenis.lenis-smooth{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* preloader: contatore che sale fino all'anno dell'alpe */
-.pre{position:fixed;inset:0;z-index:200;background:var(--g);display:flex;align-items:center;justify-content:center;color:var(--cr);clip-path:inset(0 0 0 0)}
-.pre b{font:400 clamp(140px,17vw,260px)/1 "Instrument Serif";letter-spacing:-.04em}
-.pre small{position:absolute;bottom:40px;left:0;right:0;text-align:center;font:600 13px "Inter Tight"}
+.xl{font-size:10.42vw;line-height:.77;letter-spacing:-.07em;text-transform:uppercase}
+.l{font-size:5.21vw;line-height:.9;letter-spacing:-.05em}
 
-/* barra laterale fissa */
-.side{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:60;background:var(--cr);border-right:1px solid rgba(17,17,17,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 18px;transition:background .5s,color .5s}
-.side.dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
-.burger{background:none;border:0;cursor:pointer;width:30px;height:30px;display:grid;place-content:center;gap:4px;padding:0}
-.burger i{display:block;width:14px;height:1.5px;background:currentColor;transition:transform .5s var(--eo)}
-.burger:hover i:nth-child(2){transform:translateX(3px)}
-.side .name{writing-mode:vertical-rl;transform:rotate(180deg);font:800 15px/1 "Inter Tight";letter-spacing:.02em}
-.side .since{writing-mode:vertical-rl;transform:rotate(180deg);font:400 13px/1 "Instrument Serif"}
-.side .bar{position:absolute;right:-1px;top:0;width:3px;height:100%;background:var(--g);transform-origin:top;transform:scaleY(0)}
-.shop{position:fixed;top:18px;right:22px;z-index:60;display:flex;align-items:center;gap:12px;font:700 13px "Inter Tight";padding:8px 6px 8px 14px;border-radius:40px;background:var(--cr);color:var(--k);box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.shop .dot{width:32px;height:32px}
+/* navigazione in alto a destra, in differenza sui contenuti */
+.nav{position:fixed;top:.5vw;right:.5vw;z-index:900;color:#fff}
+.blend-top .nav,.blend-top .tog,.blend-mid .brand{mix-blend-mode:difference}
+.nav ul{display:flex;gap:.8vw}
+.nav a{display:block;font-size:1.51vw;line-height:1;letter-spacing:-.03em;text-transform:uppercase;padding:.1vw 0 .35vw;position:relative}
+.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.17vw;background:currentColor}
+.rl{display:block;overflow:hidden;height:1em}
+.rl i{display:block;font-style:normal;transition:transform .55s var(--ease)}
+.rl i::after{content:attr(data-t);display:block}
+a:hover .rl i{transform:translateY(-50%)}
 
-/* cerchio con freccia, come nel riferimento */
-.circ{display:inline-flex;align-items:center;gap:14px;font:600 12px "Inter Tight";cursor:pointer}
-.circ .c{width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none;transition:transform .6s cubic-bezier(.34,1.56,.64,1),background .3s}
-.circ .c svg{width:22px;height:22px;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
-.circ:hover .c{transform:scale(1.12);background:var(--gd)}
-.circ:hover .c svg{transform:translateY(4px)}
-.circ.r:hover .c svg{transform:translateX(4px)}
-.ring{width:70px;height:70px;border-radius:50%;border:1px solid rgba(255,255,255,.8);color:#fff;display:grid;place-items:center;transition:transform .6s cubic-bezier(.34,1.56,.64,1),background .4s}
-.ring svg{width:24px;height:24px}
-.ring:hover{transform:scale(1.12);background:rgba(255,255,255,.15)}
+/* firma a metà schermo */
+.brand{position:fixed;left:.4vw;right:.4vw;top:50%;transform:translateY(-50%);z-index:800;display:flex;justify-content:space-between;color:#fff;pointer-events:none;font-size:1.46vw;line-height:1;letter-spacing:-.06em;text-transform:uppercase}
+.brand span{display:block;overflow:hidden}
+.brand b{display:block;font-weight:700}
 
-/* cursore ad anello */
-.cur{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:1px solid rgba(17,17,17,.45);border-radius:50%;pointer-events:none;z-index:150;mix-blend-mode:difference;border-color:#fff;opacity:0}
+.badge{position:fixed;left:.6vw;bottom:.6vw;z-index:950;background:var(--ink);color:#fff;font:500 11px/1 Inter,sans-serif;padding:7px 10px;border-radius:20px}
 
-/* menu */
-.menu{position:fixed;inset:0;z-index:120;color:#fff;visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0 6vw 0 calc(var(--side) + 8vw)}
-.menu .bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0d1f15}
-.menu .bg img{width:100%;height:100%;object-fit:cover;opacity:.45}
-.menu ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.menu li a{display:flex;align-items:baseline;gap:28px;font:700 clamp(36px,3.7vw,54px)/1.12 "Inter Tight";letter-spacing:-.02em}
-.menu li .w{display:inline-block;overflow:hidden;vertical-align:bottom}
-.menu li .w span{display:inline-block}
-.menu li em{font:400 clamp(20px,1.85vw,27px)/1 "Instrument Serif";opacity:0;transform:translateX(-12px);transition:opacity .4s,transform .6s var(--eo);white-space:nowrap}
-.menu li a:hover em{opacity:1;transform:none}
-.menu .info{align-self:end;justify-self:end;padding-bottom:6vh;text-align:right;font-size:20px;line-height:1.4}
-.menu .x{position:absolute;top:18px;left:calc(var(--side) + 20px);background:none;border:0;cursor:pointer;display:flex;gap:10px;align-items:center;font:700 13px "Inter Tight";padding:10px 0}
+.tog,.mnav{display:none}
 
-/* viaggio orizzontale */
-.hz{position:relative;height:100svh;overflow:hidden;margin-left:var(--side)}
-.track{display:flex;height:100%;width:max-content;will-change:transform}
-.p{position:relative;height:100%;flex:none;overflow:hidden}
-.vid{width:calc(100vw - var(--side))}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 45%)}
-.vid h1{position:absolute;left:44px;bottom:15vh;z-index:2;color:#fff;font:700 clamp(40px,3.7vw,56px)/1.06 "Inter Tight";letter-spacing:-.02em;margin:0;white-space:nowrap}
-.vid .ring{position:absolute;right:7vw;top:50%;margin-top:-35px;z-index:2}
-.disc{width:34vw;display:flex;align-items:center;padding:0 4vw}
-.cardp{width:62vw;background:var(--tan);display:grid;place-items:center;padding:8vh 5vw}
-.lab{position:relative;width:100%;max-width:740px;border:1px solid rgba(255,255,255,.55);color:#fff;text-align:center}
-.lab .top{border-bottom:1px solid rgba(255,255,255,.55);padding:14px;font:700 13px "Inter Tight"}
-.lab blockquote{margin:0;padding:6vh 6% 4vh;font:400 clamp(30px,2.6vw,40px)/1.16 "Instrument Serif"}
-.oval{display:inline-block;border:1px solid currentColor;border-radius:50%;padding:7px 16px;font:600 9px/1 "Inter Tight";letter-spacing:.08em;margin-bottom:4vh}
-.cardp .circ{position:absolute;right:4vw;bottom:7vh;color:#fff}
-.photo{width:44vw}
-.photo img{position:absolute;top:0;left:-10%;width:120%;height:100%;object-fit:cover}
-.txt{width:40vw;padding:9vh 4vw;display:flex;flex-direction:column;justify-content:space-between}
-.txt .em{display:flex;gap:28px;align-items:flex-end}
-.txt .em svg{width:92px;flex:none;color:var(--g)}
-.txt .em p{margin:0;font-size:19px;max-width:30ch}
-.list{width:66vw;padding:9vh 5vw 8vh 4vw;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw}
-.list p{margin:18px 0 0;max-width:26ch}
-.list ul{list-style:none;margin:0;padding:0;align-self:start}
-.list li a{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid rgba(17,17,17,.35);font:700 clamp(24px,2vw,30px)/1.1 "Inter Tight";letter-spacing:-.015em;transition:color .35s,padding .6s var(--eo)}
-.list li:first-child a{border-top:1px solid rgba(17,17,17,.35)}
-.list li:nth-child(odd) a{justify-content:flex-end;color:var(--g)}
-.list li a:hover{padding-inline:14px;color:var(--k)}
-.list li:nth-child(odd) a:hover{color:var(--gd)}
-.list .gauge{width:48px;height:48px;border:1px solid rgba(17,17,17,.6);border-radius:50%;display:grid;place-items:center;font:600 9px/1.1 "Inter Tight";text-align:center;color:var(--k)}
-.list .foot{grid-column:2;display:flex;justify-content:flex-end;align-self:end}
-.wide{width:58vw}
-.wide img{position:absolute;top:0;left:-8%;width:116%;height:100%;object-fit:cover}
-.tag{position:absolute;z-index:3;width:min(26vw,380px);background:var(--cr);border:1px solid rgba(17,17,17,.3);text-align:center;color:var(--g)}
-.tag .top{border-bottom:1px solid rgba(17,17,17,.3);padding:12px;font:700 13px "Inter Tight";color:var(--k)}
-.tag h3{margin:0;padding:24px 20px 12px;font:400 clamp(28px,2.4vw,36px)/1.05 "Instrument Serif"}
-.tag p{margin:0;padding:0 26px 18px;font-size:16px;color:var(--k);border-bottom:1px solid rgba(17,17,17,.3)}
-.tag .oval{margin:16px 0}
-.tag .bot{border-top:1px solid rgba(17,17,17,.3);padding:8px;font:600 8.5px "Inter Tight";letter-spacing:.12em;color:var(--k)}
-.alpe{width:70vw;background:var(--tan);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:9vh 4vw;align-items:center}
-.alpe .big{font:400 clamp(110px,11vw,190px)/.85 "Instrument Serif";letter-spacing:-.03em}
-.alpe .big small{display:block;font:700 15px/1.3 "Inter Tight";letter-spacing:0;margin-top:14px}
-.alpe p{margin:0 0 16px;font-size:21px;max-width:30ch}
-.alpe figure{margin:0;height:72vh;overflow:hidden;position:relative}
-.alpe figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.end{width:62vw;padding:9vh 5vw 8vh 4vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-content:space-between}
-.end .cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw;border-top:1px solid rgba(17,17,17,.35);padding-top:22px}
-.end .cols p{margin:6px 0 0;font-size:18px}
-.end .legal{grid-column:1/-1;font:500 11.5px/1.4 "Inter Tight";opacity:.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.badge{position:fixed;right:18px;bottom:14px;z-index:60;background:var(--k);color:var(--cr);padding:7px 12px;margin:0;font:600 11px/1.2 "Inter Tight";border-radius:20px}
+/* HERO */
+.hero{position:relative;height:100vh;overflow:hidden;background:#111}
+.assets{position:absolute;inset:0}
+.asset{position:absolute;inset:-.5vh 0;overflow:hidden}
+.fig{position:absolute;inset:0;overflow:hidden}
+.fig video,.fig img{width:100%;height:100%;object-fit:cover}
+.titles{position:absolute;left:.3vw;top:.5vw;z-index:2;color:#fff}
+.titles .t{white-space:nowrap;transform-origin:0% 100%}
+.inact{position:absolute;right:.75vw;top:calc(50vh + 1.05vw);z-index:2;color:#fff;text-align:right}
+.inact li{white-space:nowrap;transform-origin:100% 0%;line-height:.79}
 
-@media(max-width:899px){
- :root{--side:26px}
- .side .name{font-size:12px}.side .since{font-size:11px}
- .hz{height:auto;overflow:visible}
- .track{flex-direction:column;width:auto}
- .p{width:auto!important;height:auto}
- .vid{height:100svh}
- .vid h1{left:22px;bottom:14vh;white-space:normal;font-size:38px}
- .vid .ring{right:22px;top:auto;bottom:4vh;margin:0}
- .disc{padding:56px 24px}
- .cardp{padding:70px 22px 110px}
- .cardp .circ{right:22px;bottom:26px}
- .photo,.wide{height:62svh}
- .txt{padding:60px 24px;gap:40px}
- .list{grid-template-columns:1fr;padding:60px 24px}.list .foot{grid-column:1}
- .tag{position:relative;left:auto!important;top:auto!important;width:auto;margin:22px 22px 0}
- .wide{overflow:visible}
- .alpe{grid-template-columns:1fr;padding:60px 24px}.alpe figure{height:56svh}
- .end{grid-template-columns:1fr;padding:60px 24px 90px;gap:40px}.end .cols{grid-template-columns:1fr}
- .menu{grid-template-columns:1fr;padding:80px 24px 30px calc(var(--side) + 22px)}.menu .info{justify-self:start;text-align:left}
- .menu li em{display:none}
- .shop{top:12px;right:12px}
- .cur{display:none}
+/* MANIFESTO */
+.about{padding:1vw .4vw 0;margin-bottom:11.7vw}
+.ab-t{font-size:10.42vw;line-height:.77;letter-spacing:-.07em;margin-bottom:1.4vw}
+.ab-t .ln{display:flex;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ab-t .ln>span{display:block}
+.ab-t .ln.last{justify-content:flex-end;margin-top:4.3vw}
+.ab-c{margin-left:53.9vw;width:16vw}
+.ab-c p{font-size:2.08vw;line-height:1;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:1.6vw}
+.btn{display:inline-flex;align-items:center;border:.1vw solid currentColor;border-radius:3vw;padding:.45vw 1.05vw .5vw;font-size:1.1vw;line-height:1;letter-spacing:-.03em;transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+
+/* COSA FACCIAMO */
+.serv{position:relative;margin-bottom:18vw}
+.sv-stage{position:relative;height:100vh;overflow:hidden;background:var(--bg)}
+.reel{position:absolute;left:7.85vw;right:7.85vw;top:10vh;height:80vh;overflow:hidden;transform-origin:50% 100%}
+.reel video{width:100%;height:100%;object-fit:cover}
+.sl,.sr{position:absolute;color:#fff;mix-blend-mode:difference;z-index:2}
+.sl{left:.5vw;bottom:48%}
+.sr{right:.5vw;top:52%;text-align:right}
+.sl li{white-space:nowrap;transform-origin:0% 100%}
+.sr li{white-space:nowrap;transform-origin:100% 0%}
+.sv-mini{position:absolute;right:.6vw;top:calc(52% - .3vw);transform:translateY(-100%);font-size:.75vw;letter-spacing:-.03em;color:#fff;mix-blend-mode:difference;z-index:2;opacity:0}
+
+/* LUOGHI E PRODOTTI */
+.cl{overflow:hidden;padding-bottom:16vw}
+.cl li{display:grid;grid-template-columns:1fr 1fr;column-gap:.55vw;align-items:center;font-size:3.125vw;line-height:.95;letter-spacing:-.05em}
+.cl .c{overflow:hidden;display:flex;align-items:center;padding:.12em 0}
+.cl .c:first-child{justify-content:flex-end}
+.cl .c>*{display:block}
+.cl img{height:.85em;width:auto;max-width:12vw;aspect-ratio:4/3;object-fit:cover}
+
+/* FOOTER */
+.ft{padding:0 .4vw .2vw;position:relative}
+.ft-grid{display:grid;grid-template-columns:repeat(4,1fr);padding-left:7.4vw;font-size:1.04vw;line-height:1.4;letter-spacing:-.05em;margin-bottom:3vw;align-items:end}
+.ft-grid u{text-decoration:underline;text-underline-offset:.15em}
+.ft-big{white-space:nowrap;line-height:.8;letter-spacing:-.06em;text-transform:uppercase;overflow:hidden;padding-top:.04em}
+.ft-big>span{display:inline-block}
+.ft-big .ch{display:inline-block}
+
+@media (max-width:899px){
+  .xl{font-size:11.8vw}
+  .l{font-size:8.2vw}
+  .nav{display:none}
+  .tog{display:flex;position:fixed;top:14px;right:14px;z-index:1001;width:44px;height:30px;background:none;border:0;color:#fff;flex-direction:column;justify-content:center;gap:7px;cursor:pointer}
+  .tog i{display:block;height:3px;background:currentColor;transition:transform .5s var(--ease)}
+  .tog.open{color:var(--ink);mix-blend-mode:normal!important}
+  .tog.open i:first-child{transform:translateY(5px) rotate(45deg)}
+  .tog.open i:last-child{transform:translateY(-5px) rotate(-45deg)}
+  .mnav{display:flex;position:fixed;inset:0;z-index:1000;background:var(--bg);flex-direction:column;justify-content:center;padding:0 4vw;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  .mnav.open{opacity:1;pointer-events:all}
+  .mnav a{display:block;font-size:16vw;line-height:.85;letter-spacing:-.07em;text-transform:uppercase;transform:scale(0);transform-origin:0 100%;transition:transform .7s var(--ease)}
+  .mnav.open a{transform:scale(1)}
+  .mnav li:nth-child(2) a{transition-delay:.05s}.mnav li:nth-child(3) a{transition-delay:.1s}.mnav li:nth-child(4) a{transition-delay:.15s}.mnav li:nth-child(5) a{transition-delay:.2s}
+  .mnav p{margin-top:10vw;font-size:4vw;letter-spacing:-.04em;line-height:1.3}
+  .brand{font-size:3.6vw}
+  .inact{top:calc(50vh + 3vw)}
+  .ab-t{font-size:19vw}
+  .ab-c{margin-left:42vw;width:54vw}
+  .ab-c p{font-size:5.2vw}
+  .btn{font-size:4vw;padding:2vw 4vw;border-width:2px;border-radius:10vw}
+  .reel{left:4vw;right:4vw;top:22vh;height:56vh}
+  .sv-mini{font-size:2.6vw}
+  .cl li{font-size:4.4vw}
+  .cl img{max-width:26vw}
+  .ft-grid{grid-template-columns:1fr 1fr;row-gap:6vw;padding-left:0;font-size:3.6vw}
+  .badge{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){.pre{display:none}}
+@media (prefers-reduced-motion:reduce){.rl i{transition:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="ad" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="ar" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
- <symbol id="emb" viewBox="0 0 120 150">
-  <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-   <ellipse cx="60" cy="78" rx="52" ry="66"/><ellipse cx="60" cy="78" rx="46" ry="60"/>
-   <path d="M18 104 C30 100 34 82 44 70 C50 63 54 68 58 74 C64 60 72 46 80 52 C90 60 96 88 104 104"/>
-   <path d="M44 70l4 8 3-5M80 52l3 9 4-6M70 62l3 6"/>
-   <path d="M22 110h76M26 116h68M32 122h56"/>
-   <path d="M47 92v-10c0-2 2-3 3-3h20c1 0 3 1 3 3v10M45 92h30M52 79v-5h16v5M55 74v-3h10v3"/>
-   <path d="M60 26l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
-   <path d="M30 40c6-6 14-9 22-10M90 40c-6-6-14-9-22-10"/>
-  </g>
- </symbol>
-</svg>
 
-<div class="pre" aria-hidden="true"><b id="cnt">0</b><small>Alpe Pedriola, dal 999</small></div>
+<p class="badge">Concept di restyling, non è il sito ufficiale</p>
 
-<aside class="side dark">
- <button class="burger" id="burger" aria-label="Apri il menu"><i></i><i></i><i></i></button>
- <span class="name">MADALU</span>
- <span class="since">dal 999</span>
- <i class="bar"></i>
-</aside>
-<a class="shop" href="https://www.madalu.net/10-prodotti">Shop <span class="circ"><span class="c dot"><svg><use href="#ar"/></svg></span></span></a>
-
-<nav class="menu" id="menu" aria-label="Menu">
- <div class="bg"><img src="media/alp-6.jpg" alt=""></div>
- <button class="x" id="menuX"><svg width="18" height="18"><use href="#x"/></svg>Chiudi</button>
- <ul>
-  <li><a href="#p-disc"><span class="w">Azienda</span><em>Tre fratelli in Valle Anzasca</em></a></li>
-  <li><a href="#p-card"><span class="w">Tradizione</span><em>Metodi antichi, strumenti di oggi</em></a></li>
-  <li><a href="#p-razze"><span class="w">Animali</span><em>Rendena e Pezzata Rossa</em></a></li>
-  <li><a href="#p-list"><span class="w">Prodotti</span><em>A latte crudo</em></a></li>
-  <li><a href="#p-alpe"><span class="w">Alpeggio</span><em>Pedriola, sotto il Monte Rosa</em></a></li>
-  <li><a href="https://www.madalu.net/10-prodotti"><span class="w">Shop online</span><em>Spedizione gratuita da 89 €</em></a></li>
-  <li><a href="#p-end"><span class="w">Contatti</span><em>Venite a trovarci</em></a></li>
- </ul>
- <p class="info">Frazione Molini, 10<br>Calasca-Castiglione<br>347 168 6357<br>info@madalu.net</p>
+<nav class="nav" aria-label="Principale">
+  <ul>
+    <li><a class="on" href="#top" data-go="#top"><span class="rl"><i data-t="Home">Home</i></span></a></li>
+    <li><a href="#azienda" data-go="#azienda"><span class="rl"><i data-t="Azienda">Azienda</i></span></a></li>
+    <li><a href="#prodotti" data-go="#prodotti"><span class="rl"><i data-t="Prodotti">Prodotti</i></span></a></li>
+    <li><a href="#luoghi" data-go="#luoghi"><span class="rl"><i data-t="Dove">Dove</i></span></a></li>
+    <li><a href="https://www.madalu.net/10-prodotti" target="_blank" rel="noopener"><span class="rl"><i data-t="Shop">Shop</i></span></a></li>
+  </ul>
 </nav>
 
-<main class="hz" id="hz">
- <div class="track" id="track">
-  <section class="p vid" id="p-vid">
-   <video autoplay muted loop playsinline preload="auto" poster="media/pedriola-poster.jpg"><source src="media/pedriola.mp4" type="video/mp4"></video>
-   <h1 id="h1">Latte crudo<br>sotto il Monte Rosa</h1>
-   <a class="ring" href="#p-disc" aria-label="Inizia il viaggio"><svg><use href="#ar"/></svg></a>
-  </section>
+<button class="tog" id="tog" aria-label="Apri il menu"><i></i><i></i></button>
+<div class="mnav" id="mnav">
+  <ul>
+    <li><a href="#top" data-go="#top">Home</a></li>
+    <li><a href="#azienda" data-go="#azienda">Azienda</a></li>
+    <li><a href="#prodotti" data-go="#prodotti">Prodotti</a></li>
+    <li><a href="#luoghi" data-go="#luoghi">Dove</a></li>
+    <li><a href="https://www.madalu.net/10-prodotti" target="_blank" rel="noopener">Shop</a></li>
+  </ul>
+  <p>Frazione Molini 10, Calasca-Castiglione<br>info@madalu.net</p>
+</div>
 
-  <section class="p disc" id="p-disc">
-   <a class="circ" href="#p-card">Scopri l'azienda <span class="c"><svg><use href="#ad"/></svg></span></a>
-  </section>
+<div class="brand" aria-hidden="true"><span><b>Madalu</b></span><span><b>&amp;</b></span><span><b>Monte Rosa</b></span></div>
 
-  <section class="p cardp" id="p-card">
-   <div class="lab" data-rv>
-    <div class="top">Azienda Agricola Madalu</div>
-    <blockquote>Tre fratelli, Marta, Luca e Damiano, portano avanti l'allevamento in Valle Anzasca: metodi antichi cercati con cura, e quello che la zootecnia sa fare oggi.</blockquote>
-    <span class="oval">VALLE ANZASCA</span>
-   </div>
-   <a class="circ" href="#p-razze">La nostra storia <span class="c"><svg><use href="#ad"/></svg></span></a>
-  </section>
+<main>
+<section class="hero" id="top">
+  <h1 class="sr-only">Azienda Agricola Madalu, latte crudo dall'Alpe Pedriola</h1>
+  <div class="assets">
+    <div class="asset"><div class="fig"><video src="media/v-sentiero.mp4" poster="media/v-sentiero.jpg" muted loop playsinline autoplay preload="auto"></video></div></div>
+    <div class="asset"><div class="fig"><img src="media/alp-3.jpg" alt="La parete Est del Monte Rosa"></div></div>
+    <div class="asset"><div class="fig"><video src="media/v-rendena.mp4" poster="media/v-rendena.jpg" muted loop playsinline preload="auto"></video></div></div>
+    <div class="asset"><div class="fig"><img src="media/alp-4.jpg" alt="Una vacca al pascolo"></div></div>
+    <div class="asset"><div class="fig"><img src="media/alp-8.jpg" alt="Il trasporto del latte all'alpe"></div></div>
+    <div class="asset"><div class="fig"><img src="media/alp-4b.jpg" alt="Lo yogurt Madalu sulla tavola"></div></div>
+    <div class="asset"><div class="fig"><img src="media/alp-9.jpg" alt="Le capre all'alpe"></div></div>
+    <div class="asset"><div class="fig"><video src="media/v-mandria.mp4" poster="media/v-mandria.jpg" muted loop playsinline preload="auto"></video></div></div>
+  </div>
+  <div class="titles xl" aria-hidden="true"><div class="tw">
+    <div class="t">Pedriola</div><div class="t">Monte Rosa</div><div class="t">Rendena</div><div class="t">Pezzata Rossa</div><div class="t">Latte crudo</div><div class="t">Yogurt</div><div class="t">Capre</div><div class="t">Valle Anzasca</div>
+  </div></div>
+  <div class="inact xl" aria-hidden="true"><ul class="iw">
+    <li>Monte Rosa</li><li>Rendena</li><li>Pezzata Rossa</li><li>Latte crudo</li><li>Yogurt</li><li>Capre</li><li>Valle Anzasca</li>
+  </ul></div>
+</section>
 
-  <section class="p photo" data-par><img src="media/alp-1.jpg" alt="Bovine al pascolo all'Alpe Pedriola sotto il Monte Rosa"></section>
+<section class="about" id="azienda">
+  <h2 class="ab-t">
+    <span class="ln"><span>Dal</span></span>
+    <span class="ln"><span>pascolo</span></span>
+    <span class="ln"><span>alla</span></span>
+    <span class="ln last"><span>tavola.</span></span>
+  </h2>
+  <div class="ab-c">
+    <p>Tre fratelli, una stalla in Valle Anzasca. Latte crudo, lavorato da noi. L'opposto dell'industria.</p>
+    <a class="btn" href="https://www.madalu.net/" target="_blank" rel="noopener"><span class="rl"><i data-t="La nostra storia">La nostra storia</i></span></a>
+  </div>
+</section>
 
-  <section class="p txt" id="p-razze" data-rv>
-   <h2 class="h">Rendena e<br>Pezzata Rossa.</h2>
-   <div class="em"><svg aria-hidden="true"><use href="#emb"/></svg><p>Razze rustiche a duplice attitudine, fatte per gli aspri pendii della valle. Danno meno latte, ma le abbiamo scelte per la biodiversità e per il legame che da secoli le unisce alla montagna.</p></div>
-  </section>
+<section class="serv" id="prodotti" aria-label="Cosa facciamo">
+  <div class="sv-stage">
+    <figure class="reel"><video src="media/pedriola.mp4" poster="media/pedriola-poster.jpg" muted loop playsinline preload="metadata"></video></figure>
+    <div class="sl" aria-hidden="true"><ul class="sli l">
+      <li>Latte crudo</li><li>Formaggi d'alpe</li><li>Yogurt</li><li>Dessert</li><li>Burro</li><li>Vini</li><li>Box regalo</li><li>Alpeggio a Pedriola</li><li>Punto vendita a Staffa</li><li>Spedizioni in Italia</li>
+    </ul></div>
+    <div class="sr"><ul class="sri l">
+      <li><a href="https://www.madalu.net/10-prodotti" target="_blank" rel="noopener">Latte crudo</a></li>
+      <li><a href="https://www.madalu.net/12-formaggi" target="_blank" rel="noopener">Formaggi d'alpe</a></li>
+      <li><a href="https://www.madalu.net/13-yogurt" target="_blank" rel="noopener">Yogurt</a></li>
+      <li><a href="https://www.madalu.net/14-dessert" target="_blank" rel="noopener">Dessert</a></li>
+      <li><a href="https://www.madalu.net/15-burro" target="_blank" rel="noopener">Burro</a></li>
+      <li><a href="https://www.madalu.net/17-vini" target="_blank" rel="noopener">Vini</a></li>
+      <li><a href="https://www.madalu.net/22-box-regalo" target="_blank" rel="noopener">Box regalo</a></li>
+      <li>Alpeggio a Pedriola</li>
+      <li>Punto vendita a Staffa</li>
+      <li>Spedizioni in Italia</li>
+    </ul></div>
+    <p class="sv-mini" id="svmini" aria-hidden="true"></p>
+  </div>
+</section>
 
-  <section class="p photo" data-par><img src="media/alp-4.jpg" alt="Una bovina al pascolo in alta quota"></section>
-
-  <section class="p list" id="p-list" data-rv>
-   <div><h2 class="h">I nostri<br>prodotti</h2><p>Lavoriamo il latte a crudo. Durante l'anno cambia, con il fieno, i primi pascoli e l'erba sotto i ghiacciai: ogni forma è un pezzo unico, irripetibile.</p></div>
-   <ul>
-    <li><a href="https://www.madalu.net/12-formaggi"><span class="gauge">latte<br>crudo</span>Formaggi</a></li>
-    <li><a href="https://www.madalu.net/13-yogurt">Yogurt</a></li>
-    <li><a href="https://www.madalu.net/14-dessert">Dessert</a></li>
-    <li><a href="https://www.madalu.net/15-burro">Burro<span class="gauge">da<br>panna</span></a></li>
-    <li><a href="https://www.madalu.net/17-vini">Vini</a></li>
-    <li><a href="https://www.madalu.net/22-box-regalo">Box regalo</a></li>
-   </ul>
-   <div class="foot"><a class="circ" href="https://www.madalu.net/10-prodotti">Tutti i prodotti <span class="c"><svg><use href="#ad"/></svg></span></a></div>
-  </section>
-
-  <section class="p wide" data-par>
-   <img src="media/fratelli.jpg" alt="La lavorazione del latte nella caldaia di rame">
-   <div class="tag" style="left:54%;top:30%" data-rv>
-    <div class="top">Madalu</div>
-    <h3>9 Yogurt Mix</h3>
-    <p>Nove vasetti di yogurt del nostro latte, in gusti diversi. 18,00 €, consegna in 2 o 3 giorni.</p>
-    <a class="oval" href="https://www.madalu.net/yogurt/35-yogurt-mix-naturale" style="color:var(--g)">ACQUISTA</a>
-    <div class="bot">FATTO IN VALLE ANZASCA</div>
-   </div>
-  </section>
-
-  <section class="p alpe" id="p-alpe">
-   <div data-rv>
-    <div class="big">2050<small>metri, Alpe Pedriola</small></div>
-    <p style="margin-top:6vh">D'estate siamo sotto la parete Est del Monte Rosa, raggiungibili da Macugnaga. Qui si gustano e si comprano i nostri prodotti, direttamente da noi.</p>
-    <p>I primi documenti su Pedriola sono del 999: è considerato l'alpeggio più antico delle Alpi.</p>
-   </div>
-   <figure data-par2><img src="media/alp-2.jpg" alt="Baita in pietra all'Alpe Pedriola con il ghiacciaio"></figure>
-  </section>
-
-  <section class="p photo" data-par><img src="media/alp-9.jpg" alt="Capre tra le baite in pietra"></section>
-
-  <section class="p end" id="p-end" data-rv>
-   <div><h2 class="h">Venite<br>a trovarci.</h2></div>
-   <div style="align-self:end;justify-self:end"><a class="circ" href="https://www.madalu.net/contatti">Contatti <span class="c"><svg><use href="#ad"/></svg></span></a></div>
-   <div class="cols">
-    <div><span class="sm">Azienda agricola</span><p>Frazione Molini, 10<br>28873 Calasca-Castiglione (VB)</p></div>
-    <div><span class="sm">Punto vendita</span><p>Via Monte Rosa, 112B, Staffa<br>28876 Macugnaga (VB)</p></div>
-    <div><span class="sm">Shop online</span><p>Spedizione gratuita in Italia da 89 €<br>347 168 6357, info@madalu.net</p></div>
-   </div>
-   <div class="legal"><span>Azienda Agricola Madalu, P.IVA 02393100033</span><span>Proposta di restyling di Luca Salvemini</span></div>
-  </section>
- </div>
+<section class="cl" id="luoghi" aria-label="Luoghi e prodotti">
+  <ul>
+    <li><span class="c"><span>Macugnaga</span></span><span class="c"><span>Monte Rosa</span></span></li>
+    <li><span class="c"><img src="media/alp-4c.jpg" alt="Genziane"></span><span class="c"><span>Alpe Pedriola</span></span></li>
+    <li><span class="c"><span>Staffa</span></span><span class="c"><img src="media/alp-12.jpg" alt="Agnelli"></span></li>
+    <li><span class="c"><span>Valle Anzasca</span></span><span class="c"><span>Calasca-Castiglione</span></span></li>
+    <li><span class="c"><img src="media/yog-58.jpg" alt="Vasetti di yogurt"></span><span class="c"><span>Frazione Molini</span></span></li>
+    <li><span class="c"><span>Alpe Giocola</span></span><span class="c"><img src="media/alp-2.jpg" alt="Baita in pietra"></span></li>
+    <li><span class="c"><span>Rendena</span></span><span class="c"><span>Pezzata Rossa</span></span></li>
+    <li><span class="c"><img src="media/latte.jpg" alt="Latte appena munto"></span><span class="c"><span>Latte crudo</span></span></li>
+    <li><span class="c"><span>Yogurt</span></span><span class="c"><span>Burro</span></span></li>
+    <li><span class="c"><span>Dessert</span></span><span class="c"><img src="media/alp-7.jpg" alt="Torrente in valle"></span></li>
+    <li><span class="c"><span>Vini</span></span><span class="c"><span>Box regalo</span></span></li>
+    <li><span class="c"><img src="media/alp-10.jpg" alt="La frazione dall'alto"></span><span class="c"><span>Dal 999</span></span></li>
+  </ul>
+</section>
 </main>
 
-<div class="cur" aria-hidden="true"></div>
-<p class="badge">Concept di restyling, non è il sito ufficiale</p>
+<footer class="ft" id="contatti">
+  <div class="ft-grid">
+    <div>Valle Anzasca <span id="clk">07:21</span><br>Frazione Molini 10<br>Calasca-Castiglione</div>
+    <div>Scrivici:<br><u><a href="mailto:info@madalu.net">info@madalu.net</a></u><br>Punto vendita:<br>Via Monte Rosa 112B, Staffa</div>
+    <div><u><a href="https://www.madalu.net/10-prodotti" target="_blank" rel="noopener">Shop online</a></u><br><u><a href="https://www.madalu.net/contatti" target="_blank" rel="noopener">Contatti</a></u></div>
+    <div>Proposta di restyling<br>di Luca Salvemini</div>
+  </div>
+  <div class="ft-big"><span id="ftbig">Madalu &amp; Monte Rosa</span></div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-{
-const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ok=typeof gsap!=='undefined';
-const pre=$('.pre');
-if(!ok||reduce){pre.remove();$('.side').classList.remove('dark')}
-
-let lenis=null,st=null,scrollTo=t=>{const el=$(t);el&&el.scrollIntoView()};
-
-/* menu a tutto schermo */
-const menu=$('#menu');
-let mtl=null;
-const openM=()=>{if(!ok){menu.style.visibility='visible';return}lenis&&lenis.stop();mtl.timeScale(1).play()};
-const closeM=()=>{if(!ok){menu.style.visibility='hidden';return}lenis&&lenis.start();mtl.timeScale(1.5).reverse()};
-$('#burger').addEventListener('click',openM);$('#menuX').addEventListener('click',closeM);
-addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-$$('.menu a').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(!h.startsWith('#'))return;e.preventDefault();closeM();setTimeout(()=>scrollTo(h),450)}));
-$$('a[href^="#p-"]').forEach(a=>{if(a.closest('.menu'))return;a.addEventListener('click',e=>{e.preventDefault();scrollTo(a.getAttribute('href'))})});
-
-if(ok&&!reduce){
 gsap.registerPlugin(ScrollTrigger,SplitText);
-mtl=gsap.timeline({paused:true})
-  .set(menu,{visibility:'visible'})
-  .fromTo(menu,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.9,ease:'expo.inOut'})
-  .fromTo('.menu .bg img',{scale:1.3,xPercent:-10},{scale:1,xPercent:0,duration:1.4,ease:'expo.out'},.2)
-  .from('.menu li',{yPercent:100,opacity:0,duration:.8,stagger:.05,ease:'expo.out'},.45)
-  .from('.menu .info,.menu .x',{opacity:0,duration:.6},.7);
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const EASE='power2.inOut';
 
-/* cursore ad anello che segue con ritardo */
-const cur=$('.cur');
-if(matchMedia('(pointer:fine)').matches){
-  const cx=gsap.quickTo(cur,'x',{duration:.55,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.55,ease:'power3'});
-  addEventListener('pointermove',e=>{cx(e.clientX);cy(e.clientY);if(+gsap.getProperty(cur,'opacity')===0)gsap.to(cur,{opacity:1,duration:.4})});
-  $$('a,button').forEach(el=>{el.addEventListener('pointerenter',()=>gsap.to(cur,{scale:1.8,duration:.5,ease:'expo.out'}));el.addEventListener('pointerleave',()=>gsap.to(cur,{scale:1,duration:.5,ease:'expo.out'}))});
-}
-}
-
-const init=()=>{
-if(!ok||reduce)return;
-
-/* lettere del menu che rotolano al passaggio */
-$$('.menu li .w').forEach(w=>{
-  const s=SplitText.create(w,{type:'chars'});
-  const a=w.closest('a');
-  a.addEventListener('pointerenter',()=>gsap.fromTo(s.chars,{yPercent:0},{yPercent:-100,duration:.35,stagger:.02,ease:'power2.in',onComplete:()=>gsap.fromTo(s.chars,{yPercent:100},{yPercent:0,duration:.45,stagger:.02,ease:'expo.out'})}));
-});
-lenis=new Lenis({lerp:.08,wheelMultiplier:1.1});
+/* scroll morbido */
+const lenis=new Lenis({lerp:.09,smoothWheel:true});
 lenis.on('scroll',ScrollTrigger.update);
 gsap.ticker.add(t=>lenis.raf(t*1000));
 gsap.ticker.lagSmoothing(0);
-lenis.stop();
 
-/* preloader: conta fino al 999, poi il sipario verde sale */
-const h1=SplitText.create('#h1',{type:'lines,words',mask:'lines'});
-const cnt={v:0},cEl=$('#cnt');
-gsap.timeline({onComplete:()=>{pre.remove();lenis.start()}})
-  .to(cnt,{v:999,duration:2.2,ease:'power3.inOut',onUpdate:()=>cEl.textContent=Math.round(cnt.v)})
-  .to('.pre b,.pre small',{yPercent:-40,opacity:0,duration:.6,ease:'expo.in'},'+=.15')
-  .to(pre,{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut'},'-=.2')
-  .from('#p-vid video',{scale:1.25,duration:2.2,ease:'expo.out'},'-=.8')
-  .from(h1.lines,{yPercent:110,duration:1.2,stagger:.1,ease:'expo.out'},'-=1.9')
-  .from('#p-vid .ring',{scale:.4,opacity:0,duration:1.2,ease:'back.out(2)'},'-=1.4')
-  .from('.side > *:not(.bar),.shop',{opacity:0,y:-14,duration:.8,stagger:.06,ease:'expo.out'},'-=1.3');
+/* orologio della valle nel footer */
+function clock(){$('#clk').textContent=new Intl.DateTimeFormat('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}).format(new Date())}
+clock();setInterval(clock,20000);
 
-const side=$('.side'),bar=$('.side .bar');
-const mm=gsap.matchMedia();
+/* la scritta del footer occupa tutta la larghezza */
+const big=$('#ftbig');
+function fitBig(){big.style.fontSize='100px';const w=big.getBoundingClientRect().width,W=big.parentElement.clientWidth;big.style.fontSize=(100*W/w*.997)+'px'}
 
-mm.add('(min-width: 900px)',()=>{
-  /* viaggio orizzontale: prima il video si restringe a colonna, poi scorre tutto */
-  const track=$('#track'),vid=$('#p-vid');
-  const vw=()=>innerWidth-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side'));
-  const shrinkTo=.36;
-  const rest=()=>track.scrollWidth-vid.offsetWidth;
-  const dist=()=>rest()+vw()*shrinkTo-vw();
-  const shrink=()=>vw()*(1-shrinkTo);
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#hz',start:'top top',end:()=>'+='+(shrink()+dist()),pin:true,scrub:1,invalidateOnRefresh:true,
-    onUpdate:s=>{bar.style.transform=`scaleY(${s.progress})`;side.classList.toggle('dark',s.progress<.02)}}});
-  /* durate in proporzione ai pixel: il restringimento occupa la sua quota di scroll, poi parte la traslazione */
-  const S=shrink(),D=dist();
-  tl.to(vid,{width:()=>vw()*shrinkTo,ease:'none',duration:S},0)
-    .to('#h1',{x:-60,opacity:0,ease:'none',duration:S*.6},0)
-    .to('#p-vid .ring',{opacity:0,ease:'none',duration:S*.4},0)
-    .to(track,{x:()=>-dist(),ease:'none',duration:D},S);
-  st=tl.scrollTrigger;
+/* menu mobile */
+const tog=$('#tog'),mnav=$('#mnav');
+function closeMenu(){if(!mnav.classList.contains('open'))return;tog.classList.remove('open');mnav.classList.remove('open');lenis.start()}
+tog.addEventListener('click',()=>{const o=!mnav.classList.contains('open');tog.classList.toggle('open',o);mnav.classList.toggle('open',o);o?lenis.stop():lenis.start()});
 
-  /* parallax dentro le foto e ingressi dei pannelli, calcolati sulla posizione a schermo */
-  const pars=$$('[data-par] > img,[data-par2] img').map(img=>({img,box:img.parentElement,set:gsap.quickSetter(img,'xPercent')}));
-  const rvs=$$('[data-rv]').map(el=>({el,done:false,tl:revealTl(el)}));
-  function parallax(){
-    const W=innerWidth;
-    pars.forEach(p=>{const r=p.box.getBoundingClientRect();const c=(r.left+r.width/2-W/2)/W;p.set(gsap.utils.clamp(-14,14,c*-12))});
-    rvs.forEach(r=>{if(!r.done&&r.el.getBoundingClientRect().left<W*.82){r.done=true;r.tl.play()}});
+function init(){
+  fitBig();
+  const bigSplit=SplitText.create(big,{type:'chars',charsClass:'ch'});
+
+  /* HERO: a ogni mezzo schermo di scroll il video successivo sale dal basso,
+     il nome a destra si chiude e rinasce grande in alto a sinistra */
+  const T=$$('.titles .t'),I=$$('.inact li'),A=$$('.asset'),F=$$('.asset .fig'),N=T.length;
+  const vids=A.map(a=>$('video',a));
+  let cur=-1;
+  function playAround(i){if(i===cur)return;cur=i;vids.forEach((v,j)=>{if(!v)return;if(Math.abs(j-i)<=1)v.play().catch(()=>{});else v.pause()})}
+  const hero=gsap.timeline({defaults:{ease:EASE,duration:1},scrollTrigger:{
+    trigger:'.hero',start:'top top',end:()=>'+='+(innerHeight*.5*(N-1)+innerHeight*.35),pin:true,scrub:1,invalidateOnRefresh:true,
+    onUpdate:s=>playAround(Math.round(s.progress*(N-.3)))}});
+  for(let k=0;k<N-1;k++){
+    hero.fromTo('.tw',{y:()=>-T[k].offsetTop},{y:()=>-T[k+1].offsetTop,immediateRender:false},k)
+        .fromTo(T[k+1],{scale:0},{scale:1,immediateRender:false},k)
+        .fromTo(I[k],{scale:1},{scale:0,immediateRender:false},k)
+        .fromTo('.iw',{y:()=>k?-(I[k-1].offsetTop+I[k-1].offsetHeight):0},{y:()=>-(I[k].offsetTop+I[k].offsetHeight),immediateRender:false},k)
+        .fromTo(A[k+1],{yPercent:100},{yPercent:0,immediateRender:false},k)
+        .fromTo(F[k+1],{yPercent:-100},{yPercent:0,immediateRender:false},k)
+        .fromTo($('img,video',F[k+1]),{scale:1.25},{scale:1,ease:'none',immediateRender:false},k);
   }
-  gsap.ticker.add(parallax);
+  hero.to({},{duration:.7});
+  gsap.set(A.slice(1),{yPercent:100});gsap.set(F.slice(1),{yPercent:-100});gsap.set(T.slice(1),{scale:0});
 
-  /* scroll verso un pannello: converte la posizione orizzontale in scroll verticale */
-  scrollTo=t=>{
-    const el=$(t);if(!el)return;
-    if(el===vid){lenis.scrollTo(st.start,{duration:1.8});return}
-    const leftFinal=el.offsetLeft-(vid.offsetWidth-vw()*shrinkTo);
-    const tt=S+gsap.utils.clamp(0,1,leftFinal/dist())*D;
-    lenis.scrollTo(st.start+(st.end-st.start)*tt/tl.duration(),{duration:1.8});
-  };
-  return()=>{gsap.ticker.remove(parallax);scrollTo=t=>{const el=$(t);el&&lenis.scrollTo(el,{duration:1.6})}};
-});
+  /* MANIFESTO: le parole salgono dalla maschera */
+  gsap.from('.ab-t .ln>span',{yPercent:105,duration:1.2,stagger:.09,ease:'expo.out',scrollTrigger:{trigger:'.about',start:'top 85%'}});
+  const abP=SplitText.create('.ab-c p',{type:'lines',mask:'lines'});
+  gsap.from(abP.lines,{yPercent:105,duration:1,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:'.ab-c',start:'top 88%'}});
+  const btn=$('.btn');
+  gsap.from(btn,{scale:0,duration:1.4,ease:'elastic.out(1,.5)',scrollTrigger:{trigger:btn,start:'top 95%'}});
+  btn.addEventListener('pointerenter',()=>gsap.fromTo(btn,{scale:.9},{scale:1,duration:1,ease:'elastic.out(1.1,.35)'}));
 
-mm.add('(max-width: 899px)',()=>{
-  side.classList.remove('dark');
-  ScrollTrigger.create({start:0,end:'max',onUpdate:s=>bar.style.transform=`scaleY(${s.progress})`});
-  $$('[data-rv]').forEach(el=>{const t=revealTl(el);ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:()=>t.play()})});
-  $$('[data-par] > img,[data-par2] img').forEach(img=>gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
-  scrollTo=t=>{const el=$(t);el&&lenis.scrollTo(el,{duration:1.6})};
-});
+  /* COSA FACCIAMO: il video cresce mentre arriva, poi resta fermo
+     e le voci passano dalla colonna destra a quella sinistra */
+  const SL=$$('.sli li'),SR=$$('.sri li'),M=SL.length,mini=$('#svmini');
+  const reel=$('.reel'),reelV=$('video',reel);
+  const totalL=()=>SL.reduce((a,e)=>a+e.offsetHeight,0);
+  const endL=k=>k<0?0:SL[k].offsetTop+SL[k].offsetHeight, endR=k=>k<0?0:SR[k].offsetTop+SR[k].offsetHeight;
+  gsap.set(SL,{scale:0});
+  gsap.set('.sli',{y:totalL()});
+  gsap.fromTo(reel,{scale:.36},{scale:1,ease:'none',scrollTrigger:{trigger:'.serv',start:'top bottom',end:'top top',scrub:true}});
+  gsap.fromTo('.sr',{y:()=>innerHeight*.5},{y:0,ease:'none',scrollTrigger:{trigger:'.serv',start:'top 60%',end:'top top',scrub:true,invalidateOnRefresh:true}});
+  const sv=gsap.timeline({defaults:{ease:EASE,duration:1},scrollTrigger:{
+    trigger:'.serv',start:'top top',end:()=>'+='+(innerHeight*.33*M+innerHeight*.4),pin:'.sv-stage',scrub:1,invalidateOnRefresh:true,
+    onUpdate:s=>{const i=Math.min(M-1,Math.floor(s.progress*(M+1.2)));mini.textContent=SR[i].textContent}}});
+  for(let k=0;k<M;k++){
+    sv.fromTo(SR[k],{scale:1},{scale:0,immediateRender:false},k)
+      .fromTo('.sri',{y:()=>-endR(k-1)},{y:()=>-endR(k),immediateRender:false},k)
+      .fromTo(SL[k],{scale:0},{scale:1,immediateRender:false},k)
+      .fromTo('.sli',{y:()=>totalL()-endL(k-1)},{y:()=>totalL()-endL(k),immediateRender:false},k);
+  }
+  sv.fromTo(mini,{opacity:0},{opacity:1,duration:.3,immediateRender:false},0).to(mini,{opacity:0,duration:.3},M-.3).to({},{duration:1.2});
+  ScrollTrigger.create({trigger:'.serv',start:'top bottom',end:'bottom top',onToggle:s=>s.isActive?reelV.play().catch(()=>{}):reelV.pause()});
 
-/* ingresso di un pannello: righe che salgono, cornici che si disegnano */
-function revealTl(el){
-  const tl=gsap.timeline({paused:true});
-  const heads=$$('.h,blockquote,h3,.big',el);
-  heads.forEach((h,i)=>{const s=SplitText.create(h,{type:'lines',mask:'lines'});tl.from(s.lines,{yPercent:110,duration:1.1,stagger:.08,ease:'expo.out'},i*.1)});
-  if(el.matches('.lab,.tag'))tl.from(el,{clipPath:'inset(50% 0 50% 0)',duration:1.1,ease:'expo.inOut'},0).from($$('.top,.oval,p,.bot',el),{opacity:0,y:10,duration:.8,stagger:.06,ease:'expo.out'},.5);
-  const rest=$$('p:not(.lab p),.em svg,li,.circ,.cols > div,.legal',el).filter(x=>!x.closest('.tag'));
-  if(rest.length)tl.from(rest,{opacity:0,y:24,duration:.9,stagger:.05,ease:'expo.out'},.25);
-  const emb=$('.em svg',el);if(emb)tl.from(emb,{rotation:-12,scale:.8,duration:1.4,ease:'expo.out'},.2);
-  return tl;
+  /* LUOGHI: ogni riga sale dalla maschera, le due metà sfalsate */
+  $$('.cl li').forEach(li=>{
+    const [a,b]=$$('.c>*',li);
+    gsap.timeline({scrollTrigger:{trigger:li,start:'top 92%'}})
+      .from(a,{yPercent:115,duration:1,ease:'expo.out'})
+      .from(b,{yPercent:115,duration:1,ease:'expo.out'},.08);
+  });
+
+  /* FOOTER: la scritta gigante sale lettera per lettera */
+  gsap.from(bigSplit.chars,{yPercent:100,duration:1.1,stagger:.035,ease:'expo.out',scrollTrigger:{trigger:big,start:'top bottom'}});
+  gsap.from('.ft-grid>div',{opacity:0,y:20,duration:.9,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'.ft-grid',start:'top 95%'}});
+
+  /* sopra i video menu e firma restano bianchi, dopo vanno in differenza */
+  ScrollTrigger.create({trigger:'.about',start:'top 5%',endTrigger:'.ft',end:'bottom top',onToggle:s=>document.body.classList.toggle('blend-top',s.isActive)});
+  ScrollTrigger.create({trigger:'.about',start:'top 52%',endTrigger:'.ft',end:'bottom top',onToggle:s=>document.body.classList.toggle('blend-mid',s.isActive)});
+
+  /* voce attiva del menu */
+  [['#top','.hero'],['#azienda','.about'],['#prodotti','.serv'],['#luoghi','.cl']].forEach(([h,s])=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:st=>{if(st.isActive)$$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h))}}));
+
+  /* link interni con lo scroll morbido */
+  $$('[data-go]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();closeMenu();
+    const t=$(a.dataset.go),st=ScrollTrigger.getAll().find(x=>x.pin&&x.trigger===t);
+    lenis.scrollTo(st?st.start+1:t,{duration:1.6});
+  }));
+
+  /* INGRESSO: il primo video si assesta, i nomi crescono */
+  lenis.stop();
+  gsap.timeline({onComplete:()=>lenis.start()})
+    .from($('img,video',F[0]),{scale:1.3,duration:2.4,ease:'expo.out'},0)
+    .from(T[0],{scale:0,duration:1.3,ease:'expo.out'},.25)
+    .from(I,{scale:0,duration:1.3,stagger:.07,ease:'expo.out'},.35)
+    .from('.brand b',{yPercent:110,duration:1,stagger:.08,ease:'expo.out'},.6)
+    .from('.nav li',{opacity:0,y:-10,duration:.8,stagger:.05,ease:'expo.out'},.6);
+  playAround(0);
 }
 
-addEventListener('load',()=>ScrollTrigger.refresh());
-};
-(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(init);
-}
+let started=false;
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(()=>{if(started)return;started=true;init();ScrollTrigger.refresh()});
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;fitBig();ScrollTrigger.refresh()}});
 </script>
 </body>
 </html>
