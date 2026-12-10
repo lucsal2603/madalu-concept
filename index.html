@@ -78,13 +78,14 @@ a:hover .rl i{transform:translateY(-50%)}
 /* COSA FACCIAMO */
 .serv{position:relative;margin-bottom:18vw}
 .sv-stage{position:relative;height:100vh;overflow:hidden;background:var(--bg)}
-.reel{position:absolute;left:7.85vw;right:7.85vw;top:10vh;height:80vh;overflow:hidden;transform-origin:50% 100%}
+.reel{will-change:transform;position:absolute;left:7.85vw;right:7.85vw;top:10vh;height:80vh;overflow:hidden;transform-origin:50% 100%}
 .reel video{width:100%;height:100%;object-fit:cover}
 .sl,.sr{position:absolute;color:#fff;mix-blend-mode:difference;z-index:2}
 .sl{left:.5vw;bottom:48%}
 .sr{right:.5vw;top:52%;text-align:right}
-.sl li{white-space:nowrap;transform-origin:0% 100%}
-.sr li{white-space:nowrap;transform-origin:100% 0%}
+.sl li{white-space:nowrap;transform-origin:0% 100%;will-change:transform}
+.sli,.sri{will-change:transform}
+.sr li{white-space:nowrap;transform-origin:100% 0%;will-change:transform}
 .sv-mini{position:absolute;right:.6vw;top:calc(52% - .3vw);transform:translateY(-100%);font-size:.75vw;letter-spacing:-.03em;color:#fff;mix-blend-mode:difference;z-index:2;opacity:0}
 
 /* LUOGHI E PRODOTTI */
@@ -202,19 +203,14 @@ a:hover .rl i{transform:translateY(-50%)}
   <div class="sv-stage">
     <figure class="reel"><video src="media/pedriola.mp4" poster="media/pedriola-poster.jpg" muted loop playsinline preload="metadata"></video></figure>
     <div class="sl" aria-hidden="true"><ul class="sli l">
-      <li>Latte crudo</li><li>Formaggi d'alpe</li><li>Yogurt</li><li>Dessert</li><li>Burro</li><li>Vini</li><li>Box regalo</li><li>Alpeggio a Pedriola</li><li>Punto vendita a Staffa</li><li>Spedizioni in Italia</li>
+      <li>Latte crudo</li><li>Formaggi d'alpe</li><li>Yogurt e dessert</li><li>Burro</li><li>Box regalo</li>
     </ul></div>
     <div class="sr"><ul class="sri l">
       <li><a href="https://www.madalu.net/10-prodotti" target="_blank" rel="noopener">Latte crudo</a></li>
       <li><a href="https://www.madalu.net/12-formaggi" target="_blank" rel="noopener">Formaggi d'alpe</a></li>
-      <li><a href="https://www.madalu.net/13-yogurt" target="_blank" rel="noopener">Yogurt</a></li>
-      <li><a href="https://www.madalu.net/14-dessert" target="_blank" rel="noopener">Dessert</a></li>
+      <li><a href="https://www.madalu.net/13-yogurt" target="_blank" rel="noopener">Yogurt e dessert</a></li>
       <li><a href="https://www.madalu.net/15-burro" target="_blank" rel="noopener">Burro</a></li>
-      <li><a href="https://www.madalu.net/17-vini" target="_blank" rel="noopener">Vini</a></li>
       <li><a href="https://www.madalu.net/22-box-regalo" target="_blank" rel="noopener">Box regalo</a></li>
-      <li>Alpeggio a Pedriola</li>
-      <li>Punto vendita a Staffa</li>
-      <li>Spedizioni in Italia</li>
     </ul></div>
     <p class="sv-mini" id="svmini" aria-hidden="true"></p>
   </div>
@@ -393,7 +389,10 @@ function init(){
   /* LUOGHI: quando il vasetto passa, le righe vicine si aprono e gli lasciano spazio,
      di più quella che attraversa e via via meno quelle sopra e sotto (come la "&" di Bennett & Clive) */
   const clRows=$$('.cl li').map(li=>{const [l,r]=$$('.c',li);return {li,l,r,g:0,sl:gsap.quickSetter(l,'x','px'),sr:gsap.quickSetter(r,'x','px')}});
+  let clOn=false;
+  ScrollTrigger.create({trigger:'.cl',start:'top bottom+=200',end:'bottom top-=200',onToggle:st=>{clOn=st.isActive;if(!clOn)for(const o of clRows){o.g=0;o.sl(0);o.sr(0)}}});
   gsap.ticker.add(()=>{
+    if(!clOn)return;
     const jr=bC.getBoundingClientRect(),cy=jr.top+jr.height/2,open=(jr.width*.72+innerWidth*.008)*(J1.k||0);
     for(const o of clRows){
       const rr=o.li.getBoundingClientRect();
